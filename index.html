@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrismAI Teisinių Dokumentų Platforma - Prezentacija</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .header .tagline {
+            font-size: 1.2em;
+            color: #888;
+            font-style: italic;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3 {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+            margin-right: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            border-left-color: #764ba2;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-card h4 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-icon {
+            font-size: 1.8em;
+            margin-right: 12px;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .feature-card ul {
+            margin-top: 15px;
+            margin-left: 20px;
+        }
+
+        .feature-card li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .workflow {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .workflow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 45px;
+            bottom: -25px;
+            width: 2px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .workflow-number {
+            position: absolute;
+            left: 0;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .workflow-content h5 {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .workflow-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf2 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+            border-left-color: #764ba2;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: 700;
+            margin-right: 15px;
+            font-size: 1.3em;
+        }
+
+        .api-endpoint {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 0.95em;
+            overflow-x: auto;
+        }
+
+        .api-method {
+            color: #48bb78;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            border-left: 5px solid #f39c12;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            color: #d68910;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .architecture-diagram {
+            background: white;
+            border: 2px solid #e8ebf2;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .layer {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .layer h5 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏛️ PrismAI Teisinių Dokumentų Platforma</h1>
+            <div class="subtitle">Dirbtinio Intelekto Sistema Teisiniams Dokumentams Generuoti</div>
+            <div class="tagline">Profesionalūs teisiniai dokumentai per minutes, ne dienas</div>
+        </div>
+
+        <!-- Apie Platformą -->
+        <div class="section">
+            <h2><span class="icon">📋</span>Apie Platformą</h2>
+            <p style="font-size: 1.2em; line-height: 1.8; color: #555; margin-bottom: 25px;">
+                PrismAI Teisinių Dokumentų Platforma yra pažangi, dirbtinio intelekto valdoma sistema, 
+                skirta automatizuoti teisinių dokumentų kūrimą, valdymą ir analizę. Platforma sujungia 
+                šiuolaikiausias AI technologijas su giliu teisinių procesų supratimu, suteikdama teisės 
+                profesionalams galingus įrankius darbui su dokumentais.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Laiko Sutaupymas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">31+</div>
+                    <div class="stat-label">Teisės Sąlygų Biblioteka</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Dokumentų Šablonai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">AI Valdomas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagrindinės Funkcijos -->
+        <div class="section">
+            <h2><span class="icon">⚡</span>Pagrindinės Funkcijos</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📝</span>Automatinis Dokumentų Generavimas</h4>
+                    <p>
+                        Kurkite profesionalius teisinius dokumentus naudodami AI technologijas. 
+                        Sistema naudoja OpenAI GPT-4 modelį, kad generuotų teisingai suformuotus, 
+                        juridiškai tvirtus dokumentus pagal jūsų pateiktą informaciją.
+                    </p>
+                    <ul>
+                        <li>Interaktyvios formos su dinaminiais laukais</li>
+                        <li>AI-valdomas turinio pritaikymas</li>
+                        <li>Automatinis jurisdikcijos pritaikymas</li>
+                        <li>Realiojo laiko peržiūra</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📚</span>Teisės Sąlygų Biblioteka</h4>
+                    <p>
+                        Išsami 31 teisės sąlygų biblioteka su semantine paieška. Kiekviena sąlyga 
+                        turi išsamius paaiškinimus, rizikos įvertinimą ir derybų rekomendacijas.
+                    </p>
+                    <ul>
+                        <li>FAISS semantinė paieška</li>
+                        <li>Konfidencialumo, atsakomybės, nutraukimo sąlygos</li>
+                        <li>Paprasta kalba parašyti paaiškinimai</li>
+                        <li>Rizikos lygių klasifikacija</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🔍</span>Semantinė Paieška</h4>
+                    <p>
+                        Raskite reikiamas teisės sąlygas naudodami natūralią kalbą. Sistema supranta 
+                        kontekstą ir randa semantiškai panašias sąlygas net jei naudojami skirtingi žodžiai.
+                    </p>
+                    <ul>
+                        <li>Paieška natūralia lietuvių kalba</li>
+                        <li>Konteksto supratimas</li>
+                        <li>Filtravimas pagal jurisdikciją ir tipą</li>
+                        <li>Greitaveika <20ms per paiešką</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📋</span>Šablonų Sistema</h4>
+                    <p>
+                        5 profesionaliai parengti dokumentų šablonai, apimantys dažniausiai naudojamus 
+                        teisinius dokumentus. Kiekvienas šablonas yra pritaikytas Lietuvos jurisdikcijai.
+                    </p>
+                    <ul>
+                        <li>Abipusės konfidencialumo sutartys (NDA)</li>
+                        <li>Nepriklausomų rangovų sutartys</li>
+                        <li>Profesionalių paslaugų sutartys</li>
+                        <li>Pritaikomas kiekvienos organizacijos poreikiams</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">✅</span>Atitikties Tikrinimas</h4>
+                    <p>
+                        Automatinis dokumentų atitikties vertinimas, identifikuojant galimas rizikas, 
+                        trūkstamas sąlygas ir teisinius neatitikimus.
+                    </p>
+                    <ul>
+                        <li>AI-valdomas atitikties vertinimas (0-100 balų)</li>
+                        <li>Trūkstamų sąlygų identifikavimas</li>
+                        <li>Rizikų aptikimas</li>
+                        <li>Rekomendacijos tobulinimui</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🌐</span>Daugiakalbė Parama</h4>
+                    <p>
+                        Pilna lietuvių ir anglų kalbų parama dokumentams ir sąsajai. 
+                        Sistema palaiko dvikalbių dokumentų generavimą.
+                    </p>
+                    <ul>
+                        <li>Lietuviški ir angliški dokumentai</li>
+                        <li>Dvikalbė sąsaja</li>
+                        <li>Automatinis vertimas</li>
+                        <li>Kalbos automatinis aptikimas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🔐</span>Versijų Kontrolė</h4>
+                    <p>
+                        Išsami dokumentų versijų istorija su galimybe grįžti prie ankstesnių versijų, 
+                        palyginti pakeitimus ir stebėti visų keitimų istoriją.
+                    </p>
+                    <ul>
+                        <li>Automatinis versijų išsaugojimas</li>
+                        <li>Pakeitimų palyginimas</li>
+                        <li>Grįžimas prie ankstesnių versijų</li>
+                        <li>Pilna audito medžiaga</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📤</span>Eksportavimas</h4>
+                    <p>
+                        Eksportuokite sugeneruotus dokumentus įvairiais formatais, tinkamais 
+                        profesionaliam naudojimui ir tolimesniam redagavimui.
+                    </p>
+                    <ul>
+                        <li>PDF eksportavimas</li>
+                        <li>DOCX eksportavimas</li>
+                        <li>Paprasto teksto formatas</li>
+                        <li>Elektroninio parašo integracija (planuojama)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Darbo Procesas -->
+        <div class="section">
+            <h2><span class="icon">🔄</span>Darbo Procesas</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px; color: #666;">
+                Paprasta ir intuityvi dokumentų kūrimo eiga, kurią gali valdyti ir patyrę teisininkai, 
+                ir pradedantieji vartotojai.
+            </p>
+
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="workflow-number">1</div>
+                    <div class="workflow-content">
+                        <h5>Pasirinkite Šabloną</h5>
+                        <p>
+                            Naršykite po dokumentų šablonų biblioteką ir pasirinkite reikiamą sutarties tipą. 
+                            Sistema rodo kiekvieno šablono sudėtingumo lygį ir užpildymo trukmę.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">2</div>
+                    <div class="workflow-content">
+                        <h5>Užpildykite Formą</h5>
+                        <p>
+                            Įveskite reikiamą informaciją į interaktyvią formą. Visi privalomi laukai 
+                            yra aiškiai pažymėti, o sistema teikia pagalbinę informaciją kiekviename žingsnyje.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">3</div>
+                    <div class="workflow-content">
+                        <h5>AI Generuoja Dokumentą</h5>
+                        <p>
+                            Sistema automatiškai ieško susijusių teisės sąlygų, pritaiko jurisdikciją 
+                            ir generuoja profesionalų dokumentą naudodama GPT-4. Procesas trunka 20-60 sekundžių.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">4</div>
+                    <div class="workflow-content">
+                        <h5>Peržiūrėkite ir Redaguokite</h5>
+                        <p>
+                            Peržiūrėkite sugeneruotą dokumentą, patikrinkite atitikties balą ir, jei reikia, 
+                            atlikite pakeitimus. Sistema rodo visas potencialias rizikas ir siūlo pagerinimus.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">5</div>
+                    <div class="workflow-content">
+                        <h5>Eksportuokite ir Naudokite</h5>
+                        <p>
+                            Atsisiųskite dokumentą PDF arba DOCX formatu ir naudokite profesionaliai. 
+                            Visi dokumentai saugomi sistemoje su pilna istorija ir audito medžiaga.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kaip Tai Pagerina Teisininko Darbą -->
+        <div class="section">
+            <h2><span class="icon">💼</span>Kaip Platforma Transformuoja Teisininko Darbą</h2>
+            
+            <div class="highlight-box">
+                <h4>⏱️ Nuo Valandų iki Minučių</h4>
+                <p style="font-size: 1.1em;">
+                    Tradicinis būdas sukurti standartinę sutartį užima 2-4 valandas. Su PrismAI - 
+                    tai atliekama per 5-10 minučių, leisdama teisininku sutelkti dėmesį į strateginius 
+                    ir sudėtingus klausimus, kuriuose reikalinga jų ekspertizė.
+                </p>
+            </div>
+
+            <div class="features-grid" style="margin-top: 30px;">
+                <div class="feature-card">
+                    <h4><span class="feature-icon">⚡</span>Greitis ir Efektyvumas</h4>
+                    <p><strong>Prieš:</strong> 4 valandos rašyti sutartį rankiniu būdu</p>
+                    <p><strong>Dabar:</strong> 10 minučių su AI pagalba</p>
+                    <ul>
+                        <li>Greitas klientų aptarnavimas</li>
+                        <li>Daugiau bylų per dieną</li>
+                        <li>Didesnis pelningumas</li>
+                        <li>Mažiau rutininių užduočių</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🎯</span>Tikslumas ir Kokybė</h4>
+                    <p><strong>Prieš:</strong> Žmogiškų klaidų rizika kopijavant tekstus</p>
+                    <p><strong>Dabar:</strong> AI užtikrina nuoseklumą ir tikslumą</p>
+                    <ul>
+                        <li>Automatinis atitikties tikrinimas</li>
+                        <li>Standartizuotos formuluotės</li>
+                        <li>Trūkstamų sąlygų identifikavimas</li>
+                        <li>Juridinis tikslumas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📚</span>Žinių Valdymas</h4>
+                    <p><strong>Prieš:</strong> Sąlygos išsibarstę įvairiuose failuose</p>
+                    <p><strong>Dabar:</strong> Centralizuota, lengvai prieinama biblioteka</p>
+                    <ul>
+                        <li>Visa organizacijos žinių bazė vienoje vietoje</li>
+                        <li>Greitai raskite geriausias praktikas</li>
+                        <li>Mokykitės iš ankstesnių sutarčių</li>
+                        <li>Nuoseklumas tarp komandos narių</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">💰</span>Kainų Konkurencingumas</h4>
+                    <p><strong>Prieš:</strong> Aukštos kainos dėl laiko sąnaudų</p>
+                    <p><strong>Dabar:</strong> Konkurencingos kainos išlaikant kokybę</p>
+                    <ul>
+                        <li>Mažesnės operacinės išlaidos</li>
+                        <li>Galimybė priimti daugiau smulkių bylų</li>
+                        <li>Fiksuotos kainos už standartinius dokumentus</li>
+                        <li>Geresnis pelningumas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🤝</span>Klientų Patirtis</h4>
+                    <p><strong>Prieš:</strong> Laukimas kelias dienas dokumentui</p>
+                    <p><strong>Dabar:</strong> Greitas rezultatas per valandas</p>
+                    <ul>
+                        <li>Klientai gauna dokumentus greitai</li>
+                        <li>Skaidrus procesas su statusų sekimu</li>
+                        <li>Profesionali išvaizda</li>
+                        <li>Didesnis klientų pasitenkinimas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🔍</span>Rizikų Valdymas</h4>
+                    <p><strong>Prieš:</strong> Rankinė rizikų analizė</p>
+                    <p><strong>Dabar:</strong> Automatinis rizikų aptikimas</p>
+                    <ul>
+                        <li>AI identifikuoja problematiškas sąlygas</li>
+                        <li>Įspėjimai apie galimas spragas</li>
+                        <li>Derybų rekomendacijos</li>
+                        <li>Compliance vertinimas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detali Darbo Eiga -->
+        <div class="section">
+            <h2><span class="icon">🔄</span>Detalus Darbo Procesas Su Realiais Pavyzdžiais</h2>
+            
+            <div class="highlight-box">
+                <h4>📖 Pavyzdys: Konfidencialumo Sutarties Kūrimas</h4>
+                <p>
+                    Pažiūrėkime, kaip teisininkas naudoja platformą kurdamas konfidencialumo 
+                    sutartį (NDA) su nauju verslo partneriu. Visas procesas užtrunka apie 8 minutes.
+                </p>
+            </div>
+
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="workflow-number">1</div>
+                    <div class="workflow-content">
+                        <h5>Šablono Pasirinkimas (1 min)</h5>
+                        <p>
+                            <strong>Veiksmas:</strong> Teisininkas prisijungia prie sistemos ir naršo šablonų 
+                            bibliotekoje. Filtruoja pagal "Konfidencialumo sutartys" ir mato 3 variantus:
+                        </p>
+                        <ul>
+                            <li>Paprasta abipusė NDA (5 min užpildymo laikas)</li>
+                            <li>Standartinė verslo NDA (8 min)</li>
+                            <li>Išplėstinė NDA su IP apsauga (15 min)</li>
+                        </ul>
+                        <p>
+                            <strong>Pasirinkimas:</strong> "Standartinė verslo NDA" - tinkama šiam atvejui.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">2</div>
+                    <div class="workflow-content">
+                        <h5>Formos Užpildymas (3 min)</h5>
+                        <p>
+                            <strong>Veiksmas:</strong> Sistema pateikia interaktyvią formą su aiškiai 
+                            pažymėtais privalomais laukais:
+                        </p>
+                        <ul>
+                            <li><strong>Šalis A:</strong> UAB "TechVision" (jurisdikcija: Lietuva)</li>
+                            <li><strong>Šalis B:</strong> UAB "DataFlow" (jurisdikcija: Lietuva)</li>
+                            <li><strong>Galiojimo laikas:</strong> 3 metai</li>
+                            <li><strong>Srities aprėptis:</strong> Bendradarbiavimas IT projektų srityje</li>
+                            <li><strong>Specialūs reikalavimai:</strong> Įtraukti duomenų apsaugos sąlygas (BDAR)</li>
+                        </ul>
+                        <p>
+                            <strong>Pagalba:</strong> Kiekvienas laukas turi tooltip'us su paaiškinimais 
+                            ir pavyzdžiais.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">3</div>
+                    <div class="workflow-content">
+                        <h5>AI Generavimas (1 min)</h5>
+                        <p>
+                            <strong>Kas vyksta už kulisų:</strong>
+                        </p>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>Sistema ieško susijusių konfidencialumo sąlygų bibliotekoje</li>
+                            <li>Suranda 5 relevantiškiausias sąlygas (BDAR atitiktis, duomenų saugumas, etc.)</li>
+                            <li>Pritaiko Lietuvos jurisdikcijos reikalavimus</li>
+                            <li>AI generuoja profesionalų dokumentą su visomis būtinomis sąlygomis</li>
+                            <li>Atlieka automatinį atitikties tikrinimą</li>
+                        </ol>
+                        <p style="margin-top: 15px;">
+                            <strong>Rezultatas:</strong> Dokumentas su 89/100 atitikties balu - puiku!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">4</div>
+                    <div class="workflow-content">
+                        <h5>Peržiūra ir Tobulinimas (2 min)</h5>
+                        <p>
+                            <strong>Peržiūra:</strong> Teisininkas mato sugeneruotą dokumentą ir:
+                        </p>
+                        <ul>
+                            <li>✅ Visos pagrindinės sąlygos įtrauktos</li>
+                            <li>✅ BDAR atitikties sąlygos pridėtos automatiškai</li>
+                            <li>✅ Jurisdikcija teisingai nurodyta (Lietuvos teismai)</li>
+                            <li>⚠️ Sistema siūlo pridėti sąlygą apie subrangovų konfidencialumą</li>
+                        </ul>
+                        <p style="margin-top: 15px;">
+                            <strong>Veiksmas:</strong> Teisininkas priima AI pasiūlymą ir prideda papildomą 
+                            sąlygą vienu paspaudimu. Sistema automatiškai integruoja ją į tekstą.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">5</div>
+                    <div class="workflow-content">
+                        <h5>Galutinis Patvirtinimas ir Eksportavimas (1 min)</h5>
+                        <p>
+                            <strong>Veiksmai:</strong>
+                        </p>
+                        <ul>
+                            <li>Dokumento būsena pakeista į "Final" (galutinė versija)</li>
+                            <li>Eksportuojama į PDF profesionaliam pasirašymui</li>
+                            <li>Dokumentas išsaugomas sistemoje su pilna audito medžiaga</li>
+                            <li>Siūloma galimybė siųsti elektroniniu parašu (būsima funkcija)</li>
+                        </ul>
+                        <p style="margin-top: 15px;">
+                            <strong>Rezultatas:</strong> Profesionali 8 puslapių NDA sutartis, paruošta 
+                            per 8 minutes, palyginti su 3-4 valandomis rašant rankiniu būdu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kasdienio Darbo Scenarijai -->
+        <div class="section">
+            <h2><span class="icon">📅</span>Kasdienio Darbo Scenarijai</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Rytinė Rutina (9:00-10:00)</h4>
+                    <p><strong>Situacija:</strong> 5 nauji klientai prašo standartinių sutarčių.</p>
+                    <p><strong>Su PrismAI:</strong></p>
+                    <ul>
+                        <li>2 įdarbinimo sutartys - po 8 min = 16 min</li>
+                        <li>2 paslaugų sutartys - po 10 min = 20 min</li>
+                        <li>1 NDA - 8 min</li>
+                        <li><strong>Viso:</strong> 44 minutės (vietoj 15-20 valandų)</li>
+                    </ul>
+                    <p style="color: #667eea; font-weight: bold; margin-top: 10px;">
+                        Sutaupyta: 19 valandų produktyvaus darbo!
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Sudėtingesnė Sutartis (10:00-11:30)</h4>
+                    <p><strong>Situacija:</strong> Klientas reikalauja specializuotos paslaugų sutarties.</p>
+                    <p><strong>Su PrismAI:</strong></p>
+                    <ul>
+                        <li>Pradeda nuo standartinio šablono (10 min)</li>
+                        <li>Ieško specifinių sąlygų bibliotekoje (5 min)</li>
+                        <li>AI pritaiko sąlygas pagal reikalavimus (3 min)</li>
+                        <li>Teisininkas prideda unikalių aspektų (1 val)</li>
+                        <li>Galutinė peržiūra ir compliance check (12 min)</li>
+                    </ul>
+                    <p style="color: #667eea; font-weight: bold; margin-top: 10px;">
+                        1.5 val vietoj 6-8 val!
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Kliento Konsultacija (14:00-15:00)</h4>
+                    <p><strong>Situacija:</strong> Klientas susirūpinęs dėl konkurento sutarties sąlygų.</p>
+                    <p><strong>Su PrismAI:</strong></p>
+                    <ul>
+                        <li>Įkelia konkurento sutartį į sistemą</li>
+                        <li>AI išskiria visas sąlygas per 2 min</li>
+                        <li>Sistema identifikuoja 3 rizikingas sąlygas</li>
+                        <li>Teisininkas gauna derybų rekomendacijas</li>
+                        <li>Per 15 min pasiruošia išsamiai konsultacijai</li>
+                    </ul>
+                    <p style="color: #667eea; font-weight: bold; margin-top: 10px;">
+                        Greitas, profesionalus atsakymas!
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Pabaigos Darbai (16:00-17:00)</h4>
+                    <p><strong>Situacija:</strong> Reikia atnaujinti 10 standartinių šablonų.</p>
+                    <p><strong>Su PrismAI:</strong></p>
+                    <ul>
+                        <li>Versijų kontrolė rodo visus pakeitimus</li>
+                        <li>Atnaujina šabloną kartą - jis pritaikomas visur</li>
+                        <li>AI automatiškai re-indexuoja sąlygas</li>
+                        <li>Visi nauji dokumentai naudos naująsias versijas</li>
+                        <li>Pilna audito medžiaga kodėl ir kas pakeitė</li>
+                    </ul>
+                    <p style="color: #667eea; font-weight: bold; margin-top: 10px;">
+                        Vieningas standartų palaikymas!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Komandos Bendradarbiavimas -->
+        <div class="section">
+            <h2><span class="icon">👥</span>Komandos Bendradarbiavimas ir Žinių Dalijimasis</h2>
+            
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="workflow-number">1</div>
+                    <div class="workflow-content">
+                        <h5>Vyresniojo Teisininko Šablonų Kūrimas</h5>
+                        <p>
+                            Vyresnis partneris sukuria ir patvirtina naują sutarties šabloną. 
+                            Sistema automatiškai padaro jį prieinamą visai komandai.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">2</div>
+                    <div class="workflow-content">
+                        <h5>Jaunesniųjų Teisininkų Naudojimas</h5>
+                        <p>
+                            Jaunesni teisininkai gali naudoti patvirtintus šablonus, mokydamiesi 
+                            iš geriausių praktikų. Viskas nuoseklu su firmos standartais.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">3</div>
+                    <div class="workflow-content">
+                        <h5>Žinių Bazės Augimas</h5>
+                        <p>
+                            Kiekvieną kartą kai randama nauja efektyvi sąlyga, ji pridedama į biblioteką 
+                            ir tampa prieinama visiems. Organizacijos žinios auga organiškai.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-number">4</div>
+                    <div class="workflow-content">
+                        <h5>Kokybės Kontrolė</h5>
+                        <p>
+                            Partneriai gali peržiūrėti visus sugeneruotus dokumentus, sekti statistiką 
+                            ir užtikrinti, kad kokybės standartai yra išlaikomi visoje komandoje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saugumas -->
+        <div class="section">
+            <h2><span class="icon">🔐</span>Saugumas ir Privatumas</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🔑</span>Autentifikacija</h4>
+                    <ul>
+                        <li>JWT token autentifikacija</li>
+                        <li>Slaptažodžių maišymas (bcrypt)</li>
+                        <li>Sesijų valdymas</li>
+                        <li>Multi-tenant palaikymas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🛡️</span>Duomenų Apsauga</h4>
+                    <ul>
+                        <li>AES-256 šifravimas saugykloje</li>
+                        <li>TLS 1.3 perdavimo metu</li>
+                        <li>Reguliarūs atsarginiai kopijavimai</li>
+                        <li>GDPR atitiktis</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">📊</span>Audito Medžiaga</h4>
+                    <ul>
+                        <li>Visų veiksmų logavimas</li>
+                        <li>Versijų istorija</li>
+                        <li>Prieigos kontrolė</li>
+                        <li>Pakeitimų sekimas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="feature-icon">🏢</span>Organizacinis Izoliacimas</h4>
+                    <ul>
+                        <li>Organizacijų lygmens atskyrimas</li>
+                        <li>Rolėmis pagrįsta prieiga</li>
+                        <li>Duomenų portabilumas</li>
+                        <li>Ištrynimo teisė</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privalumai -->
+        <div class="section">
+            <h2><span class="icon">✨</span>Pagrindiniai Privalumai</h2>
+            
+            <ul class="benefits-list">
+                <li>
+                    <strong>95% Laiko Sutaupymas:</strong> Dokumentų generavimas trunka minutes, 
+                    palyginti su valandomis rankinio darbo.
+                </li>
+                <li>
+                    <strong>Juridinis Tikslumas:</strong> AI modelis treniruotas su tūkstančiais 
+                    teisinių dokumentų, užtikrinant aukštą kokybės standartą.
+                </li>
+                <li>
+                    <strong>Automatinis Atitikties Tikrinimas:</strong> Sistema identifikuoja 
+                    galimas rizikas ir trūkstamas sąlygas prieš galutinį dokumentą.
+                </li>
+                <li>
+                    <strong>Semantinė Paieška:</strong> Raskite reikiamas teisės sąlygas 
+                    naudodami natūralią kalbą - sistema supranta kontekstą.
+                </li>
+                <li>
+                    <strong>Daugiakalbė Parama:</strong> Pilna lietuvių ir anglų kalbų parama 
+                    dokumentams ir sąsajai.
+                </li>
+                <li>
+                    <strong>Versijų Kontrolė:</strong> Visų pakeitimų istorija su galimybe 
+                    grįžti prie ankstesnių versijų bet kuriuo metu.
+                </li>
+                <li>
+                    <strong>Jurisdikcijos Pritaikymas:</strong> Automatinis dokumentų pritaikymas 
+                    pagal pasirinktą jurisdikciją (LT, EU, US).
+                </li>
+                <li>
+                    <strong>Pilna API Prieiga:</strong> Integruokite su esamomis sistemomis 
+                    naudodami REST API.
+                </li>
+                <li>
+                    <strong>Saugumas Pirmiausiai:</strong> Enterprise lygio saugumas su 
+                    šifravimu, audito medžiaga ir GDPR atitiktimi.
+                </li>
+                <li>
+                    <strong>Nuolatinis Mokymasis:</strong> Sistema tobulėja kiekviename 
+                    naudojime, mokydamasi iš vartotojų parinktų variantų.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Naudojimo Atvejai -->
+        <div class="section">
+            <h2><span class="icon">🎯</span>Naudojimo Atvejai</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Teisės Firmos</h4>
+                    <p>
+                        Mažos ir vidutinės teisės firmos gali automatizuoti standartinių 
+                        dokumentų kūrimą, leisdamos teisės profesionalams sutelkti dėmesį 
+                        į sudėtingesnius klausimus.
+                    </p>
+                    <ul>
+                        <li>Greitas klientų aptarnavimas</li>
+                        <li>Mažesnės operacinės išlaidos</li>
+                        <li>Didesnis pelningumas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Įmonių Teisiniai Skyriai</h4>
+                    <p>
+                        Vidiniai įmonių teisiniai skyriai gali efektyviai valdyti kasdienius 
+                        teisinius poreikius be išorinių konsultantų.
+                    </p>
+                    <ul>
+                        <li>Sutaupytos konsultacijų išlaidos</li>
+                        <li>Greitas dokumentų apyvartos laikas</li>
+                        <li>Standartizuoti procesai</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Startuoliai ir MVĮ</h4>
+                    <p>
+                        Mažos įmonės gali susikurti profesionalius teisinius dokumentus 
+                        be didelių investicijų į teisines paslaugas.
+                    </p>
+                    <ul>
+                        <li>Prieinamos kainos</li>
+                        <li>Savitarna</li>
+                        <li>Greitas pradžios laikas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Nekilnojamojo Turto Sektorius</h4>
+                    <p>
+                        NT agentūros ir brokeriai gali automatizuoti nuomos ir pardavimo 
+                        sutarčių kūrimą.
+                    </p>
+                    <ul>
+                        <li>Nuomos sutartys</li>
+                        <li>Pardavimo sutartys</li>
+                        <li>Sandorių dokumentacija</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementacijos Gairės -->
+        <div class="section">
+            <h2><span class="icon">🚀</span>Implementacijos Proceso</h2>
+            
+            <div class="highlight-box">
+                <h4>💡 Įdiegimo Trukmė: 2-4 Savaitės</h4>
+                <p>
+                    Pilnas platformos įdiegimas ir pritaikymas jūsų organizacijos poreikiams 
+                    užtrunka 2-4 savaites, priklausomai nuo reikalavimų sudėtingumo.
+                </p>
+            </div>
+
+            <h3>Įdiegimo Etapai</h3>
+
+            <div class="feature-card" style="margin-bottom: 20px;">
+                <h4>1️⃣ Savaitė: Aplinkos Paruošimas</h4>
+                <ul>
+                    <li>Serverių ir duomenų bazės konfigūracija</li>
+                    <li>Docker konteinerių paleidimas</li>
+                    <li>API raktų generavimas</li>
+                    <li>Pradinių duomenų migracija</li>
+                </ul>
+            </div>
+
+            <div class="feature-card" style="margin-bottom: 20px;">
+                <h4>2️⃣ Savaitė: Konfigūracija ir Mokomi</h4>
+                <ul>
+                    <li>Organizacijos profilio sukūrimas</li>
+                    <li>Šablonų pritaikymas</li>
+                    <li>Teisės sąlygų bibliotekos plėtimas</li>
+                    <li>Komandos apmokymas</li>
+                </ul>
+            </div>
+
+            <div class="feature-card" style="margin-bottom: 20px;">
+                <h4>3️⃣ Savaitė: Beta Testavimas</h4>
+                <ul>
+                    <li>Beta vartotojų testavimas</li>
+                    <li>Klaidų taisymas</li>
+                    <li>Grįžtamojo ryšio rinkimas</li>
+                    <li>Tobulinimas pagal atsiliepimus</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h4>4️⃣ Savaitė: Išleidimas</h4>
+                <ul>
+                    <li>Galutiniai bandymai</li>
+                    <li>Dokumentacijos baigimas</li>
+                    <li>Oficialus išleidimas</li>
+                    <li>Nuolatinė techninė parama</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Palaikymas -->
+        <div class="section">
+            <h2><span class="icon">🤝</span>Palaikymas ir Priežiūra</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>24/7 Techninis Palaikymas</h4>
+                    <p>
+                        Nuolatinė techninė parama per el. paštą, telefoną ir pokalbių sistemą. 
+                        Garantuotas atsakymas per 4 valandas.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Reguliarūs Atnaujinimai</h4>
+                    <p>
+                        Kas mėnesį išleidžiami nauji funkcionalumai, patobulinimai ir 
+                        saugumo pataisymai.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Mokymai</h4>
+                    <p>
+                        Pradiniai ir periodiniai mokymai komandai. Vaizdinė medžiaga ir 
+                        žinių bazė.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Pritaikymai</h4>
+                    <p>
+                        Galimybė užsakyti papildomus šablonus, funkcionalumus ar 
+                        integraciją su kitomis sistemomis.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ateities Planai -->
+        <div class="section">
+            <h2><span class="icon">🔮</span>Plėtros Planai</h2>
+            
+            <h3>Artimiausiu Metu (3-6 mėnesiai)</h3>
+            <ul class="benefits-list">
+                <li>Elektroninio parašo integracija (DocuSign, SignNow)</li>
+                <li>PDF/DOCX eksportavimas su formatavimo išsaugojimu</li>
+                <li>10+ naujų dokumentų šablonų</li>
+                <li>Pažangus dokumentų palyginimas</li>
+                <li>Dokumentų dalijimasis ir bendradarbiavimas</li>
+            </ul>
+
+            <h3>Vidutinės trukmės planai (6-12 mėnesių)</h3>
+            <ul class="benefits-list">
+                <li>Papildomi 50+ teisės sąlygų bibliotekoje</li>
+                <li>AI derybų padėjėjas</li>
+                <li>Automatinis dokumentų vertimas</li>
+                <li>Išplėstinė atitikties analizė su reguliavimo bazėmis</li>
+                <li>Mobilieji programėlė dokumentų peržiūrai</li>
+            </ul>
+
+            <h3>Ilgalaikiai planai (12+ mėnesių)</h3>
+            <ul class="benefits-list">
+                <li>Integracija su teismų duomenų bazėmis</li>
+                <li>Precedentų analizė</li>
+                <li>Sutarčių analizės prietaisų skydelis</li>
+                <li>Pranašumai verslo analitikai</li>
+                <li>API marketplace trečiųjų šalių integracijoms</li>
+            </ul>
+        </div>
+
+        <!-- Kontaktai -->
+        <div class="section">
+            <h2><span class="icon">📞</span>Kontaktai ir Demonstracija</h2>
+            
+            <div class="highlight-box">
+                <h4>Sudomino platforma?</h4>
+                <p style="font-size: 1.1em; margin-top: 15px;">
+                    Susisiekite su mumis nemokamos demonstracijos ar išsamesnės informacijos.
+                    Mielai pristatysime visas platformos galimybes ir atsakysime į jūsų klausimus.
+                </p>
+            </div>
+
+            <div style="margin-top: 30px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; text-align: center;">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 2em;">Pradėkite Šiandien</h3>
+                <p style="font-size: 1.2em; margin-bottom: 25px;">
+                    Automatizuokite teisinių dokumentų kūrimą ir sutaupykite 95% laiko
+                </p>
+                <div style="font-size: 1.3em; margin: 20px 0;">
+                    <strong>📧 Email:</strong> info@prismai-legal.lt<br>
+                    <strong>📱 Telefonas:</strong> +370 600 00000<br>
+                    <strong>🌐 Web:</strong> www.prismai-legal.lt
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 40px 20px; color: white; font-size: 0.9em;">
+            <p>© 2025 PrismAI Teisinių Dokumentų Platforma. Visos teisės saugomos.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">
+                Versija 1.0 | Paskutinį kartą atnaujinta: 2025-11-17
+            </p>
+        </div>
+    </div>
+</body>
+</html>
